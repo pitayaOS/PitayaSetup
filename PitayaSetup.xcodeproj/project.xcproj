@@ -1,0 +1,83 @@
+{
+  "default-configuration": "Release",
+  "configurations": [
+    "Debug",
+    "Release",
+  ],
+  "localizations": {
+    "development": "en",
+    "supported": [
+      "Base",
+    ],
+  },
+  "files": [
+    {
+      "kind": "folder",
+      "path": "PitayaSetup",
+      "target-membership": [ "PitayaSetup" ],
+      "membership-exceptions": [
+        { "target": "PitayaSetup", "exclusions": [ "Info.plist", "job.sh" ] },
+      ],
+    },
+    { "kind": "folder", "path": "Package" },
+    { "kind": "folder", "path": "Tests" },
+    {
+      "kind": "group",
+      "name": "Products",
+      "children": [
+        { "path": "<PRODUCTS>/PitayaSetup.kext", "id": "D7A1C00230DB000000B17A5E", "type": "wrapper.cfbundle", "index": false },
+      ],
+    },
+  ],
+  "targets": [
+    {
+      "name": "PitayaSetup",
+      "id": "D7A1C00130DB000000B17A5E",
+      "product": "Products/PitayaSetup.kext",
+      "product-type": "kernel-extension",
+      "build-phases": [
+        "headers",
+        "compile-sources",
+        "frameworks",
+      ],
+      "build-settings": {
+        "ARCHS": "arm64e",
+        "CODE_SIGN_IDENTITY": "-",
+        "CODE_SIGN_STYLE": "Manual",
+        "CURRENT_PROJECT_VERSION": "$(MODULE_VERSION)",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "PitayaSetup/Info.plist",
+        "INFOPLIST_KEY_NSHumanReadableCopyright": "Copyright 2026 Alex Garcia",
+        "MACOSX_DEPLOYMENT_TARGET": "26.0",
+        "MARKETING_VERSION": "1.0",
+        "MODULE_NAME": "io.xcr.PitayaSetup",
+        "MODULE_START": "0",
+        "MODULE_STOP": "0",
+        "MODULE_VERSION": "1.0.0",
+        "OTHER_CFLAGS": [ "$(inherited)", "-mcpu=apple-a12", "-mgeneral-regs-only", "-fno-builtin" ],
+        "OTHER_CPLUSPLUSFLAGS": "$(OTHER_CFLAGS)",
+        "PRODUCT_BUNDLE_IDENTIFIER": "io.xcr.PitayaSetup",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "WRAPPER_EXTENSION": "kext",
+      },
+    },
+  ],
+  "build-settings": {
+    "ALWAYS_SEARCH_USER_PATHS": "NO",
+    "CLANG_CXX_LANGUAGE_STANDARD": "gnu++20",
+    "DEBUG_INFORMATION_FORMAT[config=Release]": "dwarf-with-dsym",
+    "CODE_SIGN_IDENTITY": "-",
+    "CODE_SIGN_STYLE": "Manual",
+    "DEVELOPMENT_TEAM": "",
+    "GCC_NO_COMMON_BLOCKS": "YES",
+    "GCC_OPTIMIZATION_LEVEL[config=Debug]": "0",
+    "GCC_WARN_64_TO_32_BIT_CONVERSION": "YES",
+    "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
+    "GCC_WARN_UNUSED_FUNCTION": "YES",
+    "GCC_WARN_UNUSED_VARIABLE": "YES",
+    "SDKROOT": "macosx",
+    "USE_HEADERMAP": "NO",
+  },
+  "products-group": "Products",
+  "last-upgrade": "27.3",
+}
